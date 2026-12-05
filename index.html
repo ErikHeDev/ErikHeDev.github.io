@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollogrammic Studios</title>
+  <meta name="description" content="Hollogrammic Studios is a father-and-son indie game studio making funny games in Unreal Engine.">
+  <meta name="theme-color" content="#101014">
+
+  <!-- Link previews (Discord, iMessage, X). Add images/og.png at 1200x630 when you have one. -->
+  <meta property="og:title" content="Hollogrammic Studios">
+  <meta property="og:description" content="A father-and-son indie game studio.">
+  <meta property="og:url" content="https://hollogrammic.com/">
+  <meta property="og:image" content="https://hollogrammic.com/images/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #101014;
+      --surface: #18181C;
+      --surface-2: #202024;
+      --surface-3: #2A2A2F;
+      --line: rgba(255,255,255,.1);
+      --text: #FFFFFF;
+      --muted: rgba(255,255,255,.66);
+      --faint: rgba(255,255,255,.45);
+      --blue: #26BBFF;
+      --blue-hover: #61CDFF;
+      --foil: linear-gradient(115deg,
+        #9FE7F5 0%, #C6B6FF 18%, #FFC2E2 36%, #FFF1A8 54%, #B8F5C8 72%, #9FE7F5 90%, #C6B6FF 100%);
+      --radius: 16px;
+      --pad: clamp(1rem, 3vw, 2.5rem);
+      --max: 1440px;
+      --slide-time: 7s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .page { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      height: 3rem; padding: 0 1.5rem; border-radius: 10px;
+      font-size: .9rem; font-weight: 600; white-space: nowrap;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-blue { background: var(--blue); color: #0A0A0C; }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-white { background: #fff; color: #0A0A0C; }
+    .btn-white:hover { background: #E6E6E6; }
+    .btn-glass { background: rgba(255,255,255,.14); color: #fff; backdrop-filter: blur(8px); }
+    .btn-glass:hover { background: rgba(255,255,255,.24); }
+    .btn-outline { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .btn-sm { height: 2.5rem; padding: 0 1.1rem; font-size: .85rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(16,16,20,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
+      height: 64px; display: flex; align-items: center; gap: 2rem;
+    }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.01em; }
+    .chip {
+      width: 2.1rem; height: 2.1rem; border-radius: 9px;
+      background: var(--foil); background-size: 200% 200%;
+      border: 2px solid #fff;
+      display: grid; place-items: center;
+      color: #1D1B3F; font-weight: 900; font-size: .95rem;
+    }
+    .nav { display: flex; gap: 1.75rem; }
+    .nav a { color: var(--muted); font-size: .9rem; font-weight: 500; padding: .5rem 0; transition: color .15s; }
+    .nav a:hover, .nav a[aria-current="true"] { color: #fff; }
+    .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
+    .menu-btn { display: none; width: 2.5rem; height: 2.5rem; border-radius: 8px; place-items: center; }
+    .menu-btn:hover { background: var(--surface-2); }
+    .menu-btn svg { width: 1.4rem; height: 1.4rem; }
+    .mobile-nav { display: none; }
+
+    /* ---------- Hero carousel ---------- */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .stage {
+      position: relative; aspect-ratio: 16 / 9;
+      border-radius: var(--radius); overflow: hidden; background: var(--surface);
+    }
+    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+    .slide.is-active { opacity: 1; }
+    .slide img, .slide .placeholder { width: 100%; height: 100%; object-fit: cover; }
+    .stage::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(16,16,20,.88) 0%, rgba(16,16,20,.55) 32%, rgba(16,16,20,0) 62%),
+        linear-gradient(0deg, rgba(16,16,20,.6) 0%, rgba(16,16,20,0) 40%);
+    }
+    .hero-copy {
+      position: absolute; z-index: 2;
+      left: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 4vw, 3.5rem);
+      max-width: 26rem;
+    }
+    .tag {
+      display: inline-block; padding: .3rem .6rem; border-radius: 6px;
+      background: rgba(255,255,255,.14); backdrop-filter: blur(6px);
+      font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .hero-title {
+      margin: .9rem 0 .75rem;
+      font-size: clamp(2rem, 4.6vw, 3.75rem); font-weight: 900; line-height: .95;
+      letter-spacing: -.03em; text-transform: uppercase;
+    }
+    .hero-pitch { margin: 0 0 1.5rem; color: rgba(255,255,255,.82); font-size: clamp(.95rem, 1.3vw, 1.05rem); }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    .rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+    .rail li { flex: 1; display: flex; }
+    .rail-item {
+      position: relative; isolation: isolate; overflow: hidden;
+      flex: 1; display: flex; align-items: center; gap: .9rem;
+      padding: .7rem; border-radius: 12px; text-align: left;
+      color: var(--muted); font-size: .88rem; font-weight: 500; line-height: 1.3;
+      transition: background-color .2s, color .2s;
+    }
+    .rail-item:hover { background: var(--surface); color: #fff; }
+    .rail-item.is-active { background: var(--surface); color: #fff; }
+    .rail-item::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--surface-3); transform-origin: left; transform: scaleX(0);
+    }
+    .rail-item.is-active.is-timing::before { animation: fill var(--slide-time) linear forwards; }
+    .rail.is-paused .rail-item::before { animation-play-state: paused; }
+    @keyframes fill { to { transform: scaleX(1); } }
+    .rail-thumb {
+      flex: none; width: 4.5rem; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: var(--surface-2);
+    }
+    .rail-thumb img, .rail-thumb .placeholder { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Placeholder art (shown until you add real images) */
+    .placeholder {
+      display: grid; place-items: center; text-align: center;
+      background:
+        repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 6px, rgba(255,255,255,.06) 6px 7px),
+        linear-gradient(rgba(16,16,20,.6), rgba(16,16,20,.6)),
+        var(--foil);
+      background-size: 100% 100%, 100% 100%, 300% 300%;
+      color: rgba(255,255,255,.5); font-size: .85rem; font-weight: 600;
+    }
+    .rail-thumb .placeholder { font-size: 0; }
+
+    /* ---------- Sections ---------- */
+    .section { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .section-head h2 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
+    .section-head a { color: var(--muted); font-size: .9rem; font-weight: 500; }
+    .section-head a:hover { color: #fff; }
+
+    /* Game product block */
+    .product { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+    .product-main h3 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .product-main > p { margin: 0 0 1.5rem; color: var(--muted); max-width: 40rem; font-size: 1.05rem; }
+    .genres { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+    .genres span { padding: .35rem .75rem; border-radius: 8px; background: var(--surface-2); font-size: .85rem; color: rgba(255,255,255,.85); }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .gallery button { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--surface); transition: opacity .15s; }
+    .gallery button:hover { opacity: .85; }
+    .gallery button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+    .gallery img, .gallery .placeholder { width: 100%; height: 100%; object-fit: cover; }
+
+    .buybox { position: sticky; top: 88px; display: grid; gap: .75rem; }
+    .capsule { aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: var(--surface); margin-bottom: .5rem; }
+    .capsule img, .capsule .placeholder { width: 100%; height: 100%; object-fit: cover; }
+    .buybox .tag { justify-self: start; }
+    .details { list-style: none; margin: .75rem 0 0; padding: 0; font-size: .9rem; }
+    .details li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+    .details span:first-child { color: var(--faint); }
+    .details span:last-child { text-align: right; }
+
+    /* Studio banner */
+    .banner {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
+      gap: 2rem; padding: clamp(2rem, 5vw, 4rem);
+      border-radius: var(--radius); background: var(--surface);
+    }
+    .banner h2 {
+      margin: 0 0 1rem; font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 900;
+      line-height: .95; letter-spacing: -.03em; text-transform: uppercase;
+    }
+    .banner p { margin: 0 0 1rem; color: var(--muted); max-width: 34rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; max-width: 34rem; }
+    .stats div { background: var(--surface-2); border-radius: 12px; padding: 1rem; }
+    .stats strong { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stats span { color: var(--faint); font-size: .82rem; }
+
+    .sticker-wrap { display: grid; place-items: center; perspective: 1000px; }
+    .sticker {
+      --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
+      position: relative; padding: 1.6rem 2rem 1.3rem;
+      border: 10px solid #fff; border-radius: 28px;
+      background:
+        repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 5px, rgba(255,255,255,.22) 5px 6px),
+        var(--foil);
+      background-size: 100% 100%, 320% 320%;
+      background-position: 0 0, var(--mx) var(--my);
+      box-shadow: 0 30px 60px -25px rgba(0,0,0,.8);
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-4deg);
+      transition: transform .25s ease-out;
+      color: #1D1B3F; text-align: center;
+    }
+    .sticker::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.75), rgba(255,255,255,0) 45%);
+      mix-blend-mode: soft-light;
+    }
+    .sticker b { display: block; font-size: clamp(1.8rem, 4.2vw, 3.4rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+    .sticker small { display: block; margin-top: .35rem; font-size: clamp(.85rem, 1.6vw, 1.2rem); font-weight: 800; letter-spacing: .02em; opacity: .8; }
+
+    /* Contact */
+    .contact {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .contact h2 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 700; }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact .row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: clamp(4rem, 8vw, 6rem); background: var(--surface); border-top: 1px solid var(--line); }
+    .footer-inner { max-width: var(--max); margin: 0 auto; padding: 3rem var(--pad) 2.5rem; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem; }
+    .footer-cols { display: flex; flex-wrap: wrap; gap: clamp(2rem, 6vw, 5rem); }
+    .footer h3 { margin: 0 0 .9rem; font-size: .8rem; font-weight: 600; color: var(--faint); }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .9rem; }
+    .footer ul a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: .78rem;
+    }
+    .footer-bottom p { margin: 0; max-width: 46rem; }
+    .to-top { display: inline-flex; align-items: center; gap: .4rem; color: #fff; font-size: .85rem; font-weight: 500; }
+    .to-top svg { width: 1rem; height: 1rem; }
+
+    /* ---------- Trailer / image viewer ---------- */
+    .viewer { border: 0; padding: 0; background: transparent; width: min(1100px, 92vw); max-height: 92vh; }
+    .viewer::backdrop { background: rgba(0,0,0,.85); }
+    .viewer-body { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+    .viewer-body iframe, .viewer-body img { width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .viewer-close { display: block; margin: 0 0 .75rem auto; color: #fff; font-weight: 600; font-size: .9rem; padding: .4rem .2rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: 1fr; }
+      .rail { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+      .rail li { flex: 0 0 auto; }
+      .rail-item { padding: .5rem .75rem .5rem .5rem; }
+    }
+    @media (max-width: 900px) {
+      .nav, .topbar .actions .btn { display: none; }
+      .menu-btn { display: grid; }
+      .mobile-nav.is-open {
+        display: grid; gap: .25rem; padding: .5rem var(--pad) 1rem;
+        border-top: 1px solid var(--line);
+      }
+      .mobile-nav a { padding: .75rem 0; font-weight: 600; }
+      .mobile-nav .btn { margin-top: .5rem; }
+      .product { grid-template-columns: 1fr; }
+      .buybox { position: static; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+      .buybox .capsule { grid-row: span 6; }
+      .banner { grid-template-columns: 1fr; }
+      .sticker-wrap { order: -1; padding: 1rem 0; }
+    }
+    @media (max-width: 640px) {
+      .stage { aspect-ratio: 4 / 5; }
+      .stage::after { background: linear-gradient(0deg, rgba(16,16,20,.95) 0%, rgba(16,16,20,.5) 45%, rgba(16,16,20,0) 75%); }
+      .hero-copy { right: 1.25rem; }
+      .rail-item span:last-child { display: none; }
+      .rail-thumb { width: 4rem; }
+      .buybox { grid-template-columns: 1fr; }
+      .buybox .capsule { grid-row: auto; max-width: 14rem; }
+      .gallery { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .slide, .rail-item, .btn, .sticker { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Hollogrammic Studios home">
+        <span class="chip" aria-hidden="true">H</span>
+        <span>Hollogrammic</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <a class="btn btn-blue btn-sm" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <a href="#games">Games</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-blue" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero carousel ===== -->
+    <div class="page">
+      <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+        <div class="stage" id="stage">
+          <div id="slides"></div>
+          <div class="hero-copy">
+            <span class="tag" data-bind="status"></span>
+            <h1 class="hero-title" data-bind="title"></h1>
+            <p class="hero-pitch" data-bind="tagline"></p>
+            <div class="hero-buttons">
+              <a class="btn btn-white" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+              <button class="btn btn-glass" data-trailer hidden>Watch trailer</button>
+            </div>
+          </div>
+        </div>
+        <ul class="rail" id="rail" aria-label="Choose a slide"></ul>
+      </section>
+    </div>
+
+    <!-- ===== Game ===== -->
+    <section class="section page" id="games">
+      <div class="section-head">
+        <h2>Our games</h2>
+      </div>
+
+      <div class="product">
+        <div class="product-main">
+          <h3 data-bind="title"></h3>
+          <p data-bind="description"></p>
+          <div class="genres" id="genres"></div>
+          <div class="gallery" id="gallery"></div>
+        </div>
+
+        <aside class="buybox" aria-label="Game details">
+          <div class="capsule" id="capsule"></div>
+          <span class="tag" data-bind="status"></span>
+          <a class="btn btn-blue btn-block" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+          <button class="btn btn-outline btn-block" data-trailer hidden>Watch trailer</button>
+          <ul class="details">
+            <li><span>Developer</span><span>Hollogrammic Studios</span></li>
+            <li><span>Publisher</span><span>Hollogrammic Studios</span></li>
+            <li><span>Release date</span><span data-bind="release"></span></li>
+            <li><span>Platform</span><span data-bind="platform"></span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Studio ===== -->
+    <section class="section page" id="studio">
+      <div class="banner">
+        <div>
+          <h2>Two developers. One family.</h2>
+          <p>Hollogrammic Studios is a dad and his son making games together. We build in Unreal Engine, and we care most about one thing: making people laugh while they play.</p>
+          <p>We're independent and self-funded, and we make the games we'd want to play ourselves.</p>
+          <div class="stats">
+            <div><strong>2 people</strong><span>Father and son</span></div>
+            <div><strong>Unreal Engine 5</strong><span>Our engine</span></div>
+            <div><strong>Steam</strong><span>Where to find us</span></div>
+          </div>
+        </div>
+        <div class="sticker-wrap" id="sticker-wrap">
+          <div class="sticker" id="sticker" aria-hidden="true">
+            <b>Hollogrammic</b>
+            <small>Studios</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section page" id="contact">
+      <div class="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Press, creators and players: we read everything.</p>
+        </div>
+        <div class="row" id="contact-links">
+          <a class="btn btn-white" id="email-btn">Email us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <span class="chip" aria-hidden="true">H</span>
+          <span>Hollogrammic Studios</span>
+        </a>
+        <div class="footer-cols">
+          <div>
+            <h3>Games</h3>
+            <ul>
+              <li><a href="#games" data-bind="title"></a></li>
+              <li><a data-steam target="_blank" rel="noopener">Wishlist on Steam</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Studio</h3>
+            <ul>
+              <li><a href="#studio">About us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div id="follow-col" hidden>
+            <h3>Follow</h3>
+            <ul id="follow-list"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Hollogrammic Studios. All rights reserved. Steam is a trademark of Valve Corporation. Unreal Engine is a trademark of Epic Games, Inc.</p>
+        <a class="to-top" href="#top">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Media viewer">
+    <button class="viewer-close" id="viewer-close">Close</button>
+    <div class="viewer-body" id="viewer-body"></div>
+  </dialog>
+
+  <script>
+    /* =====================================================================
+       EDIT THIS: everything about your game lives here.
+       Put images in the images/ folder and write their paths below.
+       Leave a value as '' and the site hides it or shows a placeholder.
+       ===================================================================== */
+    const SITE = {
+      game: {
+        title: 'Game Title',
+        status: 'Coming soon',
+        release: 'Coming soon',            // e.g. 'Spring 2027' or 'March 12, 2027'
+        platform: 'Windows',
+        tagline: 'One punchy line about the game.',
+        description: 'Two or three sentences about the game: what you do, what makes it funny, and why someone should wishlist it.',
+        genres: ['Comedy', 'Action', 'Co-op'],
+        steamAppId: '',                    // the number in your Steam store URL, e.g. '1234560'
+        youtubeTrailerId: '',              // the part after v= in the YouTube link
+        capsule: '',                       // tall cover art, 600x900 (your Steam library capsule works), e.g. 'images/capsule.jpg'
+        // Hero carousel + gallery. 16:9 screenshots, 1920x1080 is ideal.
+        slides: [
+          { image: '', label: 'Reveal trailer' },
+          { image: '', label: 'Screenshot' },
+          { image: '', label: 'Screenshot' },
+          { image: '', label: 'Screenshot' },
+        ],
+      },
+      email: 'hello@hollogrammic.com',
+      // Leave any of these blank to hide them.
+      socials: {
+        YouTube: '',
+        Discord: '',
+        X: '',
+        TikTok: '',
+        Instagram: '',
+      },
+    };
+    /* ===================================================================== */
+
+    (function () {
+      const g = SITE.game;
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const steamUrl = g.steamAppId ? `https://store.steampowered.com/app/${g.steamAppId}/` : 'https://store.steampowered.com/';
+
+      // Text
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const v = g[el.dataset.bind];
+        if (v) el.textContent = v; else el.hidden = true;
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Links
+      document.querySelectorAll('[data-steam]').forEach(a => a.href = steamUrl);
+      const email = document.getElementById('email-btn');
+      email.href = 'mailto:' + SITE.email;
+      email.textContent = SITE.email;
+
+      const follow = Object.entries(SITE.socials).filter(([, url]) => url);
+      if (follow.length) {
+        document.getElementById('follow-col').hidden = false;
+        const list = document.getElementById('follow-list');
+        const contactRow = document.getElementById('contact-links');
+        follow.forEach(([name, url]) => {
+          list.insertAdjacentHTML('beforeend', `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`);
+          if (name === 'Discord') contactRow.insertAdjacentHTML('beforeend', `<a class="btn btn-outline" href="${url}" target="_blank" rel="noopener">Join our Discord</a>`);
+        });
+      }
+
+      // Images, with placeholders until real ones are added
+      const art = (src, label, alt) => src
+        ? `<img src="${src}" alt="${alt || ''}" loading="lazy">`
+        : `<div class="placeholder">${label}</div>`;
+
+      document.getElementById('capsule').innerHTML = art(g.capsule, 'Cover art', g.title + ' cover art');
+      document.getElementById('genres').innerHTML = g.genres.map(x => `<span>${x}</span>`).join('');
+
+      // Hero carousel
+      const slidesEl = document.getElementById('slides');
+      const rail = document.getElementById('rail');
+      g.slides.forEach((s, i) => {
+        slidesEl.insertAdjacentHTML('beforeend',
+          `<div class="slide" aria-hidden="true">${art(s.image, 'Add a screenshot', g.title + ' screenshot')}</div>`);
+        rail.insertAdjacentHTML('beforeend',
+          `<li><button class="rail-item" data-i="${i}" aria-label="Show slide ${i + 1}: ${s.label}">
+             <span class="rail-thumb">${art(s.image, '', '')}</span><span>${s.label}</span>
+           </button></li>`);
+      });
+      const slides = [...slidesEl.children];
+      const items = [...rail.querySelectorAll('.rail-item')];
+      let current = 0;
+
+      function show(i, timed) {
+        current = (i + items.length) % items.length;
+        slides.forEach((s, n) => { s.classList.toggle('is-active', n === current); s.setAttribute('aria-hidden', n !== current); });
+        items.forEach((b, n) => {
+          b.classList.remove('is-active', 'is-timing');
+          b.setAttribute('aria-current', n === current);
+        });
+        const active = items[current];
+        void active.offsetWidth; // restart the progress fill
+        active.classList.add('is-active');
+        if (timed && !reduceMotion) active.classList.add('is-timing');
+      }
+      items.forEach(b => {
+        b.addEventListener('click', () => show(+b.dataset.i, true));
+        b.addEventListener('animationend', () => show(current + 1, true));
+      });
+      const hero = document.querySelector('.hero');
+      hero.addEventListener('mouseenter', () => rail.classList.add('is-paused'));
+      hero.addEventListener('mouseleave', () => rail.classList.remove('is-paused'));
+      hero.addEventListener('focusin', () => rail.classList.add('is-paused'));
+      hero.addEventListener('focusout', () => rail.classList.remove('is-paused'));
+      show(0, true);
+
+      // Gallery (skips the first slide, which is the hero)
+      const gallery = document.getElementById('gallery');
+      g.slides.slice(1).forEach((s, i) => {
+        gallery.insertAdjacentHTML('beforeend',
+          `<button data-src="${s.image}" aria-label="View ${s.label} ${i + 1}">${art(s.image, 'Add a screenshot', g.title + ' screenshot')}</button>`);
+      });
+
+      // Viewer for trailer and screenshots
+      const viewer = document.getElementById('viewer');
+      const body = document.getElementById('viewer-body');
+      const open = html => { body.innerHTML = html; viewer.showModal(); };
+      viewer.addEventListener('close', () => body.innerHTML = '');
+      document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+      if (g.youtubeTrailerId) {
+        document.querySelectorAll('[data-trailer]').forEach(b => {
+          b.hidden = false;
+          b.addEventListener('click', () => open(
+            `<iframe src="https://www.youtube-nocookie.com/embed/${g.youtubeTrailerId}?autoplay=1" title="${g.title} trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`));
+        });
+      }
+      gallery.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.src) open(`<img src="${b.dataset.src}" alt="${g.title} screenshot">`);
+      }));
+
+      // Mobile menu
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      menuBtn.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', open);
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mobileNav.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', false);
+      }));
+
+      // Holographic sticker follows the mouse
+      const sticker = document.getElementById('sticker');
+      const wrap = document.getElementById('sticker-wrap').closest('.banner');
+      if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+        wrap.addEventListener('pointermove', e => {
+          const r = sticker.getBoundingClientRect();
+          const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+          const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+          sticker.style.setProperty('--ry', x * 12 + 'deg');
+          sticker.style.setProperty('--rx', -y * 10 + 'deg');
+          sticker.style.setProperty('--mx', 50 + x * 50 + '%');
+          sticker.style.setProperty('--my', 50 + y * 50 + '%');
+        });
+        wrap.addEventListener('pointerleave', () => {
+          ['--rx', '--ry'].forEach(p => sticker.style.setProperty(p, '0deg'));
+          ['--mx', '--my'].forEach(p => sticker.style.setProperty(p, '50%'));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
