@@ -10,7 +10,7 @@ Plain HTML site for hollogrammic.com, hosted on GitHub Pages. No build step: edi
 | `404.html` | Shown for any address that doesn't exist |
 | `favicon.svg` | Browser tab icon |
 | `CNAME` | Tells GitHub Pages the custom domain is `hollogrammic.com`. Don't delete it |
-| `images/` | Create this folder for screenshots, cover art and `og.png` |
+| `images/` | Screenshots and cover art go here. `og.png` (1200x630) is the link-preview image |
 
 ## Things to fill in
 
@@ -23,15 +23,11 @@ All the game info is in one place: the `SITE` block near the bottom of `index.ht
 - `slides`: four 16:9 screenshots (1920x1080). They fill the hero carousel and the gallery
 - `email` and any `socials` (blank ones stay hidden)
 
-Put images in an `images/` folder, then write paths like `images/shot1.jpg`. Until you add them, the site shows placeholder art. Also add `images/og.png` (1200x630) for link previews.
+Put images in the `images/` folder, then write paths like `images/shot1.jpg`. Until you add them, the site shows placeholder art. `images/og.png` is a studio-branded link preview; swap it for game art (1200x630) once you have some.
 
 ## Publish on GitHub Pages
 
-1. Create a new **public** repo on GitHub (for example `hollogrammic-site`).
-2. Push these files to the `main` branch, with `index.html` at the top level.
-3. In the repo, go to **Settings → Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, then pick `main` and `/ (root)` and save.
-4. Still on that page, under **Custom domain**, enter `hollogrammic.com` and save.
-5. Once the DNS check passes (see below), tick **Enforce HTTPS**. The certificate can take up to an hour or so to appear.
+The site is served from the `ErikHeDev/ErikHeDev.github.io` repo, branch `main`, folder `/ (root)`, with the custom domain `hollogrammic.com` and Enforce HTTPS on. Pushing to `main` updates the live site within a minute or two.
 
 Optional but recommended: verify the domain under your GitHub account's **Settings → Pages → Add a domain**. This stops anyone else from claiming it on GitHub Pages. GitHub gives you a TXT record to add at Hover.
 
@@ -67,4 +63,4 @@ dig www.hollogrammic.com +short
 
 ## Email
 
-The site uses `hello@hollogrammic.com`. That address won't receive anything until you set up email. Hover sells email forwarding, which forwards it to one of your existing inboxes. Otherwise, put an address you already have in `index.html`.
+The site uses `erik.helmers@hollogrammic.com` (Hover email). To change it, edit `email` in the `SITE` block in `index.html`.

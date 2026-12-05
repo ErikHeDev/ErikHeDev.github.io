@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hollogrammic Studios</title>
   <meta name="description" content="Hollogrammic Studios is a father-and-son indie game studio making funny games in Unreal Engine.">
-  <meta name="theme-color" content="#101014">
+  <meta name="theme-color" content="#0C0B12">
 
-  <!-- Link previews (Discord, iMessage, X). Add images/og.png at 1200x630 when you have one. -->
+  <!-- Link previews (Discord, iMessage, X). images/og.png is 1200x630. -->
   <meta property="og:title" content="Hollogrammic Studios">
   <meta property="og:description" content="A father-and-son indie game studio.">
   <meta property="og:url" content="https://hollogrammic.com/">
   <meta property="og:image" content="https://hollogrammic.com/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -22,21 +24,22 @@
 
   <style>
     :root {
-      --bg: #101014;
-      --surface: #18181C;
-      --surface-2: #202024;
-      --surface-3: #2A2A2F;
-      --line: rgba(255,255,255,.1);
-      --text: #FFFFFF;
-      --muted: rgba(255,255,255,.66);
-      --faint: rgba(255,255,255,.45);
-      --blue: #26BBFF;
-      --blue-hover: #61CDFF;
+      --bg: #0C0B12;
+      --surface: #15131D;
+      --surface-2: #1D1A28;
+      --surface-3: #282436;
+      --line: rgba(255,255,255,.08);
+      --line-strong: rgba(255,255,255,.2);
+      --text: #F7F5FF;
+      --muted: rgba(237,233,255,.7);
+      --faint: rgba(237,233,255,.5);
+      --accent: #9FE7F5;
+      --ink: #16132B;
       --foil: linear-gradient(115deg,
         #9FE7F5 0%, #C6B6FF 18%, #FFC2E2 36%, #FFF1A8 54%, #B8F5C8 72%, #9FE7F5 90%, #C6B6FF 100%);
-      --radius: 16px;
+      --radius: 24px;
       --pad: clamp(1rem, 3vw, 2.5rem);
-      --max: 1440px;
+      --max: 1280px;
       --slide-time: 7s;
     }
 
@@ -44,77 +47,89 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(60rem 32rem at 12% -12%, rgba(198,182,255,.11), transparent 60%),
+        radial-gradient(50rem 30rem at 95% -5%, rgba(159,231,245,.07), transparent 60%),
+        var(--bg);
+      background-repeat: no-repeat;
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
     [hidden] { display: none !important; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     .page { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+    .foil-text {
+      background: var(--foil); background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .eyebrow {
+      font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      background: var(--foil); background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
 
     /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      height: 3rem; padding: 0 1.5rem; border-radius: 10px;
-      font-size: .9rem; font-weight: 600; white-space: nowrap;
-      transition: background-color .15s ease, transform .15s ease;
+      height: 3rem; padding: 0 1.6rem; border-radius: 999px;
+      font-size: .92rem; font-weight: 700; white-space: nowrap;
+      transition: background-position .5s ease, background-color .15s ease, box-shadow .15s ease, transform .15s ease;
     }
     .btn:active { transform: scale(.98); }
-    .btn-blue { background: var(--blue); color: #0A0A0C; }
-    .btn-blue:hover { background: var(--blue-hover); }
-    .btn-white { background: #fff; color: #0A0A0C; }
-    .btn-white:hover { background: #E6E6E6; }
-    .btn-glass { background: rgba(255,255,255,.14); color: #fff; backdrop-filter: blur(8px); }
-    .btn-glass:hover { background: rgba(255,255,255,.24); }
-    .btn-outline { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); color: #fff; }
-    .btn-outline:hover { background: rgba(255,255,255,.08); }
-    .btn-sm { height: 2.5rem; padding: 0 1.1rem; font-size: .85rem; border-radius: 8px; }
+    .btn-holo {
+      background: var(--foil); background-size: 220% 100%; background-position: 0 0;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 8px 24px -12px rgba(198,182,255,.7);
+    }
+    .btn-holo:hover { background-position: 100% 0; }
+    .btn-ghost { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); }
+    .btn-ghost:hover { background-color: rgba(255,255,255,.07); }
+    .btn-glass { background-color: rgba(255,255,255,.12); color: #fff; backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+    .btn-glass:hover { background-color: rgba(255,255,255,.2); }
+    .btn-sm { height: 2.4rem; padding: 0 1.15rem; font-size: .85rem; }
     .btn-block { width: 100%; }
 
     /* ---------- Top bar ---------- */
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(16,16,20,.88);
+      background: rgba(12,11,18,.8);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
       max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
-      height: 64px; display: flex; align-items: center; gap: 2rem;
+      height: 68px; display: flex; align-items: center; gap: 2.25rem;
     }
-    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.01em; }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.02em; font-size: 1.05rem; }
     .chip {
-      width: 2.1rem; height: 2.1rem; border-radius: 9px;
+      width: 2.1rem; height: 2.1rem; border-radius: 10px;
       background: var(--foil); background-size: 200% 200%;
       border: 2px solid #fff;
       display: grid; place-items: center;
       color: #1D1B3F; font-weight: 900; font-size: .95rem;
     }
-    .nav { display: flex; gap: 1.75rem; }
-    .nav a { color: var(--muted); font-size: .9rem; font-weight: 500; padding: .5rem 0; transition: color .15s; }
-    .nav a:hover, .nav a[aria-current="true"] { color: #fff; }
+    .nav { display: flex; gap: .35rem; }
+    .nav a { color: var(--muted); font-size: .9rem; font-weight: 600; padding: .45rem .85rem; border-radius: 999px; transition: color .15s, background-color .15s; }
+    .nav a:hover { color: #fff; background: rgba(255,255,255,.06); }
     .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
-    .menu-btn { display: none; width: 2.5rem; height: 2.5rem; border-radius: 8px; place-items: center; }
+    .menu-btn { display: none; width: 2.5rem; height: 2.5rem; border-radius: 999px; place-items: center; }
     .menu-btn:hover { background: var(--surface-2); }
     .menu-btn svg { width: 1.4rem; height: 1.4rem; }
     .mobile-nav { display: none; }
 
     /* ---------- Hero carousel ---------- */
-    .hero {
-      display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem;
-      margin-top: 1.75rem;
-    }
+    .hero { margin-top: 1.5rem; }
     .stage {
       position: relative; aspect-ratio: 16 / 9;
       border-radius: var(--radius); overflow: hidden; background: var(--surface);
+      box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.9);
     }
     .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
     .slide.is-active { opacity: 1; }
@@ -122,104 +137,124 @@
     .stage::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(16,16,20,.88) 0%, rgba(16,16,20,.55) 32%, rgba(16,16,20,0) 62%),
-        linear-gradient(0deg, rgba(16,16,20,.6) 0%, rgba(16,16,20,0) 40%);
+        linear-gradient(0deg, rgba(12,11,18,.92) 0%, rgba(12,11,18,.35) 42%, rgba(12,11,18,0) 68%),
+        linear-gradient(90deg, rgba(12,11,18,.55) 0%, rgba(12,11,18,0) 55%);
     }
     .hero-copy {
       position: absolute; z-index: 2;
-      left: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 4vw, 3.5rem);
-      max-width: 26rem;
+      left: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 4vw, 3.25rem);
+      max-width: 32rem;
     }
     .tag {
-      display: inline-block; padding: .3rem .6rem; border-radius: 6px;
-      background: rgba(255,255,255,.14); backdrop-filter: blur(6px);
-      font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .32rem .8rem .32rem .65rem; border-radius: 999px;
+      background: rgba(12,11,18,.55); backdrop-filter: blur(6px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+      font-size: .75rem; font-weight: 700; letter-spacing: .04em;
     }
+    .tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--foil); background-size: 300% 300%; }
     .hero-title {
-      margin: .9rem 0 .75rem;
-      font-size: clamp(2rem, 4.6vw, 3.75rem); font-weight: 900; line-height: .95;
-      letter-spacing: -.03em; text-transform: uppercase;
+      margin: .9rem 0 .6rem;
+      font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 800; line-height: 1;
+      letter-spacing: -.04em;
     }
-    .hero-pitch { margin: 0 0 1.5rem; color: rgba(255,255,255,.82); font-size: clamp(.95rem, 1.3vw, 1.05rem); }
+    .hero-pitch { margin: 0 0 1.5rem; color: rgba(247,245,255,.85); font-size: clamp(.98rem, 1.3vw, 1.1rem); }
     .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-    .rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
-    .rail li { flex: 1; display: flex; }
+    /* Slide picker: numbered tabs with a progress line that fills as the timer */
+    .rail {
+      list-style: none; margin: 1rem 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: .75rem;
+    }
     .rail-item {
-      position: relative; isolation: isolate; overflow: hidden;
-      flex: 1; display: flex; align-items: center; gap: .9rem;
-      padding: .7rem; border-radius: 12px; text-align: left;
-      color: var(--muted); font-size: .88rem; font-weight: 500; line-height: 1.3;
-      transition: background-color .2s, color .2s;
+      position: relative; width: 100%;
+      display: flex; align-items: baseline; gap: .6rem;
+      padding: .9rem .1rem .3rem; text-align: left;
+      color: var(--faint); font-size: .88rem; font-weight: 600; line-height: 1.3;
+      transition: color .2s;
     }
-    .rail-item:hover { background: var(--surface); color: #fff; }
-    .rail-item.is-active { background: var(--surface); color: #fff; }
-    .rail-item::before {
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background: var(--surface-3); transform-origin: left; transform: scaleX(0);
+    .rail-item::before, .rail-item::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px;
     }
-    .rail-item.is-active.is-timing::before { animation: fill var(--slide-time) linear forwards; }
-    .rail.is-paused .rail-item::before { animation-play-state: paused; }
-    @keyframes fill { to { transform: scaleX(1); } }
-    .rail-thumb {
-      flex: none; width: 4.5rem; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: var(--surface-2);
-    }
-    .rail-thumb img, .rail-thumb .placeholder { width: 100%; height: 100%; object-fit: cover; }
+    .rail-item::before { background: rgba(255,255,255,.12); }
+    .rail-item::after { background: var(--foil); background-size: 200% 100%; transform-origin: left; transform: scaleX(0); }
+    .rail-item:hover { color: var(--muted); }
+    .rail-item.is-active { color: #fff; }
+    .rail-item.is-active::after { transform: scaleX(1); }
+    .rail-item.is-active.is-timing::after { animation: fill var(--slide-time) linear forwards; }
+    .rail.is-paused .rail-item::after { animation-play-state: paused; }
+    @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .rail-num { font-variant-numeric: tabular-nums; font-size: .78rem; font-weight: 700; color: var(--faint); }
+    .rail-item.is-active .rail-num { color: var(--accent); }
+    .rail-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Placeholder art (shown until you add real images) */
+    /* Placeholder art (shown until real images are added) */
     .placeholder {
       display: grid; place-items: center; text-align: center;
       background:
         repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 6px, rgba(255,255,255,.06) 6px 7px),
-        linear-gradient(rgba(16,16,20,.6), rgba(16,16,20,.6)),
+        linear-gradient(rgba(12,11,18,.62), rgba(12,11,18,.62)),
         var(--foil);
       background-size: 100% 100%, 100% 100%, 300% 300%;
       color: rgba(255,255,255,.5); font-size: .85rem; font-weight: 600;
     }
-    .rail-thumb .placeholder { font-size: 0; }
 
     /* ---------- Sections ---------- */
-    .section { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
-    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-    .section-head h2 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
-    .section-head a { color: var(--muted); font-size: .9rem; font-weight: 500; }
-    .section-head a:hover { color: #fff; }
+    .section { padding-top: clamp(4rem, 8vw, 6.5rem); }
+    .section-head { display: flex; align-items: baseline; gap: .9rem; margin-bottom: 1.75rem; }
+    .section-head::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+    .section-title { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -.03em; }
 
-    /* Game product block */
-    .product { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
-    .product-main h3 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-    .product-main > p { margin: 0 0 1.5rem; color: var(--muted); max-width: 40rem; font-size: 1.05rem; }
+    /* Game block. To add a second game, duplicate the whole .product block. */
+    .product { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+    .product-main h3 { margin: 0 0 .9rem; font-size: clamp(2rem, 3.4vw, 2.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+    .product-main > p { margin: 0 0 1.5rem; color: var(--muted); max-width: 40rem; font-size: 1.08rem; }
     .genres { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
-    .genres span { padding: .35rem .75rem; border-radius: 8px; background: var(--surface-2); font-size: .85rem; color: rgba(255,255,255,.85); }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-    .gallery button { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--surface); transition: opacity .15s; }
-    .gallery button:hover { opacity: .85; }
+    .genres span {
+      padding: .4rem .9rem; border-radius: 999px; background: var(--surface-2);
+      box-shadow: inset 0 0 0 1px var(--line); font-size: .85rem; font-weight: 500; color: rgba(247,245,255,.88);
+    }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .gallery button {
+      aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--surface);
+      box-shadow: 0 0 0 1px var(--line); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line-strong), 0 18px 40px -20px rgba(0,0,0,.8); }
     .gallery button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
     .gallery img, .gallery .placeholder { width: 100%; height: 100%; object-fit: cover; }
 
-    .buybox { position: sticky; top: 88px; display: grid; gap: .75rem; }
-    .capsule { aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: var(--surface); margin-bottom: .5rem; }
+    .buybox {
+      position: sticky; top: 92px; display: grid; gap: .75rem;
+      padding: 1rem 1rem 1.25rem; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); overflow: hidden;
+    }
+    .buybox::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--foil); }
+    .capsule { aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: var(--surface-2); margin-bottom: .25rem; }
     .capsule img, .capsule .placeholder { width: 100%; height: 100%; object-fit: cover; }
-    .buybox .tag { justify-self: start; }
-    .details { list-style: none; margin: .75rem 0 0; padding: 0; font-size: .9rem; }
-    .details li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-    .details span:first-child { color: var(--faint); }
-    .details span:last-child { text-align: right; }
+    .buybox .tag { justify-self: start; background: var(--surface-2); }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .35rem 0 0; }
+    .facts div { background: var(--surface-2); border-radius: 12px; padding: .7rem .85rem; }
+    .facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+    .facts dd { margin: .15rem 0 0; font-size: .9rem; font-weight: 600; }
 
     /* Studio banner */
     .banner {
       position: relative; overflow: hidden;
       display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
       gap: 2rem; padding: clamp(2rem, 5vw, 4rem);
-      border-radius: var(--radius); background: var(--surface);
+      border-radius: var(--radius); border: 1px solid var(--line);
+      background:
+        radial-gradient(36rem 22rem at 82% 50%, rgba(198,182,255,.16), transparent 65%),
+        var(--surface);
     }
     .banner h2 {
-      margin: 0 0 1rem; font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 900;
-      line-height: .95; letter-spacing: -.03em; text-transform: uppercase;
+      margin: 0 0 1.1rem; font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800;
+      line-height: 1.02; letter-spacing: -.04em;
     }
+    .banner h2 .foil-text { white-space: nowrap; }
     .banner p { margin: 0 0 1rem; color: var(--muted); max-width: 34rem; }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; max-width: 34rem; }
-    .stats div { background: var(--surface-2); border-radius: 12px; padding: 1rem; }
+    .stats div { background: var(--surface-2); border-radius: 14px; padding: 1rem; box-shadow: inset 0 0 0 1px var(--line); }
     .stats strong { display: block; font-size: 1.05rem; font-weight: 700; }
     .stats span { color: var(--faint); font-size: .82rem; }
 
@@ -250,18 +285,20 @@
     .contact {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
       padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius);
-      background: var(--surface);
+      background: var(--surface); border: 1px solid var(--line);
     }
-    .contact h2 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 700; }
+    .contact h2 { margin: 0 0 .35rem; font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -.03em; }
     .contact p { margin: 0; color: var(--muted); }
-    .contact .row { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .contact .row { display: flex; flex-wrap: wrap; gap: .75rem; min-width: 0; }
+    .contact .row .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 
     /* ---------- Footer ---------- */
-    .footer { margin-top: clamp(4rem, 8vw, 6rem); background: var(--surface); border-top: 1px solid var(--line); }
+    .footer { position: relative; margin-top: clamp(4rem, 8vw, 6rem); background: var(--surface); }
+    .footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--foil); opacity: .55; }
     .footer-inner { max-width: var(--max); margin: 0 auto; padding: 3rem var(--pad) 2.5rem; }
     .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem; }
     .footer-cols { display: flex; flex-wrap: wrap; gap: clamp(2rem, 6vw, 5rem); }
-    .footer h3 { margin: 0 0 .9rem; font-size: .8rem; font-weight: 600; color: var(--faint); }
+    .footer h3 { margin: 0 0 .9rem; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
     .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .9rem; }
     .footer ul a:hover { text-decoration: underline; text-underline-offset: .2em; }
     .footer-bottom {
@@ -270,23 +307,17 @@
       color: var(--faint); font-size: .78rem;
     }
     .footer-bottom p { margin: 0; max-width: 46rem; }
-    .to-top { display: inline-flex; align-items: center; gap: .4rem; color: #fff; font-size: .85rem; font-weight: 500; }
+    .to-top { display: inline-flex; align-items: center; gap: .4rem; color: #fff; font-size: .85rem; font-weight: 600; }
     .to-top svg { width: 1rem; height: 1rem; }
 
     /* ---------- Trailer / image viewer ---------- */
     .viewer { border: 0; padding: 0; background: transparent; width: min(1100px, 92vw); max-height: 92vh; }
-    .viewer::backdrop { background: rgba(0,0,0,.85); }
-    .viewer-body { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+    .viewer::backdrop { background: rgba(6,5,10,.88); }
+    .viewer-body { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
     .viewer-body iframe, .viewer-body img { width: 100%; height: 100%; border: 0; object-fit: contain; }
     .viewer-close { display: block; margin: 0 0 .75rem auto; color: #fff; font-weight: 600; font-size: .9rem; padding: .4rem .2rem; }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 1100px) {
-      .hero { grid-template-columns: 1fr; }
-      .rail { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
-      .rail li { flex: 0 0 auto; }
-      .rail-item { padding: .5rem .75rem .5rem .5rem; }
-    }
     @media (max-width: 900px) {
       .nav, .topbar .actions .btn { display: none; }
       .menu-btn { display: grid; }
@@ -295,27 +326,28 @@
         border-top: 1px solid var(--line);
       }
       .mobile-nav a { padding: .75rem 0; font-weight: 600; }
-      .mobile-nav .btn { margin-top: .5rem; }
+      .mobile-nav .btn { margin-top: .5rem; padding: 0 1.6rem; }
       .product { grid-template-columns: 1fr; }
-      .buybox { position: static; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
-      .buybox .capsule { grid-row: span 6; }
+      .buybox { position: relative; top: auto; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+      .buybox .capsule { grid-row: span 5; }
       .banner { grid-template-columns: 1fr; }
       .sticker-wrap { order: -1; padding: 1rem 0; }
     }
     @media (max-width: 640px) {
       .stage { aspect-ratio: 4 / 5; }
-      .stage::after { background: linear-gradient(0deg, rgba(16,16,20,.95) 0%, rgba(16,16,20,.5) 45%, rgba(16,16,20,0) 75%); }
       .hero-copy { right: 1.25rem; }
-      .rail-item span:last-child { display: none; }
-      .rail-thumb { width: 4rem; }
+      .rail { gap: .5rem; }
+      .rail-label { display: none; }
       .buybox { grid-template-columns: 1fr; }
       .buybox .capsule { grid-row: auto; max-width: 14rem; }
+      .facts { grid-template-columns: 1fr 1fr; }
       .gallery { grid-template-columns: 1fr; }
       .stats { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .slide, .rail-item, .btn, .sticker { transition: none; }
+      .slide, .rail-item, .btn, .sticker, .gallery button, .nav a { transition: none; }
+      .gallery button:hover { transform: none; }
     }
   </style>
 </head>
@@ -333,7 +365,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="actions">
-        <a class="btn btn-blue btn-sm" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+        <a class="btn btn-holo btn-sm" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
         <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -343,7 +375,7 @@
       <a href="#games">Games</a>
       <a href="#studio">Studio</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn-blue" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+      <a class="btn btn-holo" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
     </nav>
   </header>
 
@@ -359,7 +391,7 @@
             <h1 class="hero-title" data-bind="title"></h1>
             <p class="hero-pitch" data-bind="tagline"></p>
             <div class="hero-buttons">
-              <a class="btn btn-white" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+              <a class="btn btn-holo" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
               <button class="btn btn-glass" data-trailer hidden>Watch trailer</button>
             </div>
           </div>
@@ -368,10 +400,11 @@
       </section>
     </div>
 
-    <!-- ===== Game ===== -->
+    <!-- ===== Games ===== -->
     <section class="section page" id="games">
       <div class="section-head">
-        <h2>Our games</h2>
+        <span class="eyebrow">01</span>
+        <h2 class="section-title">Our games</h2>
       </div>
 
       <div class="product">
@@ -385,23 +418,27 @@
         <aside class="buybox" aria-label="Game details">
           <div class="capsule" id="capsule"></div>
           <span class="tag" data-bind="status"></span>
-          <a class="btn btn-blue btn-block" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
-          <button class="btn btn-outline btn-block" data-trailer hidden>Watch trailer</button>
-          <ul class="details">
-            <li><span>Developer</span><span>Hollogrammic Studios</span></li>
-            <li><span>Publisher</span><span>Hollogrammic Studios</span></li>
-            <li><span>Release date</span><span data-bind="release"></span></li>
-            <li><span>Platform</span><span data-bind="platform"></span></li>
-          </ul>
+          <a class="btn btn-holo btn-block" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+          <button class="btn btn-ghost btn-block" data-trailer hidden>Watch trailer</button>
+          <dl class="facts">
+            <div><dt>Developer</dt><dd>Hollogrammic Studios</dd></div>
+            <div><dt>Publisher</dt><dd>Hollogrammic Studios</dd></div>
+            <div data-bind-box><dt>Release</dt><dd data-bind="release"></dd></div>
+            <div data-bind-box><dt>Platform</dt><dd data-bind="platform"></dd></div>
+          </dl>
         </aside>
       </div>
     </section>
 
     <!-- ===== Studio ===== -->
     <section class="section page" id="studio">
+      <div class="section-head">
+        <span class="eyebrow">02</span>
+        <span class="section-title">The studio</span>
+      </div>
       <div class="banner">
         <div>
-          <h2>Two developers. One family.</h2>
+          <h2>Two developers. <span class="foil-text">One family.</span></h2>
           <p>Hollogrammic Studios is a dad and his son making games together. We build in Unreal Engine, and we care most about one thing: making people laugh while they play.</p>
           <p>We're independent and self-funded, and we make the games we'd want to play ourselves.</p>
           <div class="stats">
@@ -421,13 +458,17 @@
 
     <!-- ===== Contact ===== -->
     <section class="section page" id="contact">
+      <div class="section-head">
+        <span class="eyebrow">03</span>
+        <span class="section-title">Contact</span>
+      </div>
       <div class="contact">
         <div>
           <h2>Get in touch</h2>
           <p>Press, creators and players: we read everything.</p>
         </div>
         <div class="row" id="contact-links">
-          <a class="btn btn-white" id="email-btn">Email us</a>
+          <a class="btn btn-holo" id="email-btn">Email us</a>
         </div>
       </div>
     </section>
@@ -492,7 +533,7 @@
         tagline: 'One punchy line about the game.',
         description: 'Two or three sentences about the game: what you do, what makes it funny, and why someone should wishlist it.',
         genres: ['Comedy', 'Action', 'Co-op'],
-        steamAppId: '',                    // the number in your Steam store URL, e.g. '1234560'
+        steamAppId: '5816910',             // the number in your Steam store URL
         youtubeTrailerId: '',              // the part after v= in the YouTube link
         capsule: '',                       // tall cover art, 600x900 (your Steam library capsule works), e.g. 'images/capsule.jpg'
         // Hero carousel + gallery. 16:9 screenshots, 1920x1080 is ideal.
@@ -503,7 +544,7 @@
           { image: '', label: 'Screenshot' },
         ],
       },
-      email: 'hello@hollogrammic.com',
+      email: 'erik.helmers@hollogrammic.com',
       // Leave any of these blank to hide them.
       socials: {
         YouTube: '',
@@ -520,10 +561,11 @@
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const steamUrl = g.steamAppId ? `https://store.steampowered.com/app/${g.steamAppId}/` : 'https://store.steampowered.com/';
 
-      // Text
+      // Text (an empty value hides the element, or its whole fact tile)
       document.querySelectorAll('[data-bind]').forEach(el => {
         const v = g[el.dataset.bind];
-        if (v) el.textContent = v; else el.hidden = true;
+        if (v) el.textContent = v;
+        else (el.closest('[data-bind-box]') || el).hidden = true;
       });
       document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -540,7 +582,7 @@
         const contactRow = document.getElementById('contact-links');
         follow.forEach(([name, url]) => {
           list.insertAdjacentHTML('beforeend', `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`);
-          if (name === 'Discord') contactRow.insertAdjacentHTML('beforeend', `<a class="btn btn-outline" href="${url}" target="_blank" rel="noopener">Join our Discord</a>`);
+          if (name === 'Discord') contactRow.insertAdjacentHTML('beforeend', `<a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener">Join our Discord</a>`);
         });
       }
 
@@ -555,12 +597,13 @@
       // Hero carousel
       const slidesEl = document.getElementById('slides');
       const rail = document.getElementById('rail');
+      rail.style.setProperty('--n', g.slides.length);
       g.slides.forEach((s, i) => {
         slidesEl.insertAdjacentHTML('beforeend',
           `<div class="slide" aria-hidden="true">${art(s.image, 'Add a screenshot', g.title + ' screenshot')}</div>`);
         rail.insertAdjacentHTML('beforeend',
           `<li><button class="rail-item" data-i="${i}" aria-label="Show slide ${i + 1}: ${s.label}">
-             <span class="rail-thumb">${art(s.image, '', '')}</span><span>${s.label}</span>
+             <span class="rail-num">${String(i + 1).padStart(2, '0')}</span><span class="rail-label">${s.label}</span>
            </button></li>`);
       });
       const slides = [...slidesEl.children];
@@ -620,13 +663,14 @@
       const menuBtn = document.getElementById('menu-btn');
       const mobileNav = document.getElementById('mobile-nav');
       menuBtn.addEventListener('click', () => {
-        const open = mobileNav.classList.toggle('is-open');
-        menuBtn.setAttribute('aria-expanded', open);
-        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        const isOpen = mobileNav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
       });
       mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
         mobileNav.classList.remove('is-open');
         menuBtn.setAttribute('aria-expanded', false);
+        menuBtn.setAttribute('aria-label', 'Open menu');
       }));
 
       // Holographic sticker follows the mouse
