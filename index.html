@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hollogrammic Studios</title>
-  <meta name="description" content="Hollogrammic Studios is a father-and-son indie game studio making funny games in Unreal Engine.">
+  <meta name="description" content="Hollogrammic Studios is a father-and-son indie game studio making funny games in Unreal Engine. Our first game, Full Moon Uprising, is a co-op survival brawl coming to Steam.">
   <meta name="theme-color" content="#0C0B12">
 
   <!-- Link previews (Discord, iMessage, X). images/og.png is 1200x630. -->
   <meta property="og:title" content="Hollogrammic Studios">
-  <meta property="og:description" content="A father-and-son indie game studio.">
+  <meta property="og:description" content="A father-and-son indie game studio. Wishlist Full Moon Uprising on Steam.">
   <meta property="og:url" content="https://hollogrammic.com/">
   <meta property="og:image" content="https://hollogrammic.com/images/og.png">
   <meta property="og:image:width" content="1200">
@@ -223,6 +223,20 @@
     .gallery button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
     .gallery img, .gallery .placeholder { width: 100%; height: 100%; object-fit: cover; }
 
+    .about { margin-top: 2.75rem; max-width: 44rem; }
+    .about h4 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+    .about h5 { margin: 1.75rem 0 .5rem; font-size: 1.05rem; font-weight: 700; }
+    .about p { margin: 0 0 1rem; color: var(--muted); }
+    .features { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+    .features li {
+      position: relative; padding: .85rem 1rem .85rem 2.5rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .features li::before {
+      content: ""; position: absolute; left: 1rem; top: 1.35rem; width: .55rem; height: .55rem; border-radius: 50%;
+      background: var(--foil); background-size: 300% 300%;
+    }
+
     .buybox {
       position: sticky; top: 92px; display: grid; gap: .75rem;
       padding: 1rem 1rem 1.25rem; border-radius: var(--radius);
@@ -413,6 +427,11 @@
           <p data-bind="description"></p>
           <div class="genres" id="genres"></div>
           <div class="gallery" id="gallery"></div>
+          <div class="about" id="about"></div>
+          <div class="about" id="features-wrap" hidden>
+            <h4>Features</h4>
+            <ul class="features" id="features"></ul>
+          </div>
         </div>
 
         <aside class="buybox" aria-label="Game details">
@@ -526,13 +545,27 @@
        ===================================================================== */
     const SITE = {
       game: {
-        title: 'Game Title',
+        title: 'Full Moon Uprising',
         status: 'Coming soon',
         release: 'Coming soon',            // e.g. 'Spring 2027' or 'March 12, 2027'
         platform: 'Windows',
-        tagline: 'One punchy line about the game.',
-        description: 'Two or three sentences about the game: what you do, what makes it funny, and why someone should wishlist it.',
-        genres: ['Comedy', 'Action', 'Co-op'],
+        tagline: 'Be the last monster standing.',
+        // Short description (same as the Steam store's short description)
+        description: 'Be the last monster standing! Survive escalating waves of angry villagers, fight back, and chase down Karl to heal. Team up with up to 3 friends online in a monster-smashing co-op survival brawl.',
+        genres: ['Co-op', 'Survival', 'Brawler', 'Online multiplayer'],
+        // "About the game": paragraphs from the Steam long description. A block with a heading starts a new sub-section.
+        about: [
+          { text: "The village has had enough, and it's coming for you. Wave after wave of angry villagers pour in with torches, pitchforks, and very bad moods. Hold your ground, fight back, and see how long you can survive." },
+          { text: "Every wave is bigger than the last, so you'll need to keep moving, keep fighting, and keep an eye on your health. When you're hurt, you'll have to chase down Karl to heal. Don't let him get away." },
+          { heading: 'Survive together', text: 'Play online with up to three friends. Four monsters against villagers is much more chaotic than one, and much more fun to watch.' },
+        ],
+        features: [
+          'Survive endless waves of angry villagers',
+          'Fight back against the mob with Teleportation, Heavy Attacks, Dashes, and more',
+          'Chase down Karl to heal and stay in the fight',
+          'Online multiplayer for up to 4 players total',
+          'Difficulty scales with the number of friends that tag along',
+        ],
         steamAppId: '5816910',             // the number in your Steam store URL
         youtubeTrailerId: '',              // the part after v= in the YouTube link
         capsule: '',                       // tall cover art, 600x900 (your Steam library capsule works), e.g. 'images/capsule.jpg'
@@ -593,6 +626,17 @@
 
       document.getElementById('capsule').innerHTML = art(g.capsule, 'Cover art', g.title + ' cover art');
       document.getElementById('genres').innerHTML = g.genres.map(x => `<span>${x}</span>`).join('');
+
+      // About the game + features (hidden when empty)
+      const about = document.getElementById('about');
+      if (g.about && g.about.length) {
+        about.innerHTML = '<h4>About the game</h4>' + g.about.map(b =>
+          (b.heading ? `<h5>${b.heading}</h5>` : '') + `<p>${b.text}</p>`).join('');
+      } else about.hidden = true;
+      if (g.features && g.features.length) {
+        document.getElementById('features-wrap').hidden = false;
+        document.getElementById('features').innerHTML = g.features.map(f => `<li>${f}</li>`).join('');
+      }
 
       // Hero carousel
       const slidesEl = document.getElementById('slides');

@@ -17,6 +17,7 @@ Plain HTML site for hollogrammic.com, hosted on GitHub Pages. No build step: edi
 All the game info is in one place: the `SITE` block near the bottom of `index.html` (search for `EDIT THIS`). Fill in:
 
 - `title`, `tagline`, `description`, `genres`, `release`
+- `about` (paragraphs for "About the game"; give a block a `heading` to start a sub-section) and `features` (bullet list). Leave either empty to hide it
 - `steamAppId`: the number in your Steam store URL. It powers every "Wishlist on Steam" button
 - `youtubeTrailerId`: the "Watch trailer" buttons only appear once this is set
 - `capsule`: tall cover art (600x900; your Steam library capsule works)
