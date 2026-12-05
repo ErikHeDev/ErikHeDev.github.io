@@ -10,7 +10,7 @@ Plain HTML site for hollogrammic.com, hosted on GitHub Pages. No build step: edi
 | `404.html` | Shown for any address that doesn't exist |
 | `favicon.svg` | Browser tab icon |
 | `CNAME` | Tells GitHub Pages the custom domain is `hollogrammic.com`. Don't delete it |
-| `images/` | Screenshots and cover art go here. `og.png` (1200x630) is the link-preview image |
+| `images/` | Game art (from the Steam store kit): `capsule.jpg`, `logo.png`, hero slides `hero-*.jpg`, screenshots `shot-*.jpg`, and `og.jpg` (1200x630 link preview) |
 
 ## Things to fill in
 
@@ -24,7 +24,11 @@ All the game info is in one place: the `SITE` block near the bottom of `index.ht
 - `slides`: four 16:9 screenshots (1920x1080). They fill the hero carousel and the gallery
 - `email` and any `socials` (blank ones stay hidden)
 
-Put images in the `images/` folder, then write paths like `images/shot1.jpg`. Until you add them, the site shows placeholder art. `images/og.png` is a studio-branded link preview; swap it for game art (1200x630) once you have some.
+Put images in the `images/` folder, then write paths like `images/shot-3.jpg`. Empty image values show placeholder art.
+
+- `slides` fill the hero carousel. Use 16:9 art with no HUD or logo, because the title and buttons sit on top.
+- `screenshots` fill the gallery under the description. Normal in-game screenshots (HUD is fine).
+- `logo` replaces the text title in the hero. Leave it `''` to show the title as text.
 
 ## Publish on GitHub Pages
 

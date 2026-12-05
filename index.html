@@ -7,11 +7,11 @@
   <meta name="description" content="Hollogrammic Studios is a father-and-son indie game studio making funny games in Unreal Engine. Our first game, Full Moon Uprising, is a co-op survival brawl coming to Steam.">
   <meta name="theme-color" content="#0C0B12">
 
-  <!-- Link previews (Discord, iMessage, X). images/og.png is 1200x630. -->
+  <!-- Link previews (Discord, iMessage, X). images/og.jpg is 1200x630. -->
   <meta property="og:title" content="Hollogrammic Studios">
   <meta property="og:description" content="A father-and-son indie game studio. Wishlist Full Moon Uprising on Steam.">
   <meta property="og:url" content="https://hollogrammic.com/">
-  <meta property="og:image" content="https://hollogrammic.com/images/og.png">
+  <meta property="og:image" content="https://hollogrammic.com/images/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
@@ -158,6 +158,8 @@
       font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 800; line-height: 1;
       letter-spacing: -.04em;
     }
+    .hero-title.has-logo { margin: .6rem 0 .4rem; line-height: 0; }
+    .hero-title.has-logo img { width: min(26rem, 72vw); height: auto; margin-left: -.4rem; }
     .hero-pitch { margin: 0 0 1.5rem; color: rgba(247,245,255,.85); font-size: clamp(.98rem, 1.3vw, 1.1rem); }
     .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
 
@@ -568,13 +570,17 @@
         ],
         steamAppId: '5816910',             // the number in your Steam store URL
         youtubeTrailerId: '',              // the part after v= in the YouTube link
-        capsule: '',                       // tall cover art, 600x900 (your Steam library capsule works), e.g. 'images/capsule.jpg'
-        // Hero carousel + gallery. 16:9 screenshots, 1920x1080 is ideal.
+        capsule: 'images/capsule.jpg',     // tall cover art, 600x900 (the Steam library capsule)
+        logo: 'images/logo.png',           // transparent game logo shown in the hero instead of the text title ('' to use text)
+        // Hero carousel: 16:9 art with no HUD or text (the hero copy sits on top), 1920x1080 is ideal.
         slides: [
-          { image: '', label: 'Reveal trailer' },
-          { image: '', label: 'Screenshot' },
-          { image: '', label: 'Screenshot' },
-          { image: '', label: 'Screenshot' },
+          { image: 'images/hero-1.jpg', label: 'The werewolf' },
+          { image: 'images/hero-2.jpg', label: 'The brute' },
+        ],
+        // Gallery under the description: full 16:9 screenshots. Click opens them full size.
+        screenshots: [
+          { image: 'images/shot-1.jpg', label: 'Screenshot' },
+          { image: 'images/shot-2.jpg', label: 'Screenshot' },
         ],
       },
       email: 'erik.helmers@hollogrammic.com',
@@ -601,6 +607,11 @@
         else (el.closest('[data-bind-box]') || el).hidden = true;
       });
       document.getElementById('year').textContent = new Date().getFullYear();
+      if (g.logo) {
+        const h1 = document.querySelector('.hero-title');
+        h1.classList.add('has-logo');
+        h1.innerHTML = `<img src="${g.logo}" alt="${g.title}" width="720" height="362">`;
+      }
 
       // Links
       document.querySelectorAll('[data-steam]').forEach(a => a.href = steamUrl);
@@ -620,8 +631,8 @@
       }
 
       // Images, with placeholders until real ones are added
-      const art = (src, label, alt) => src
-        ? `<img src="${src}" alt="${alt || ''}" loading="lazy">`
+      const art = (src, label, alt, eager) => src
+        ? `<img src="${src}" alt="${alt || ''}"${eager ? '' : ' loading="lazy"'}>`
         : `<div class="placeholder">${label}</div>`;
 
       document.getElementById('capsule').innerHTML = art(g.capsule, 'Cover art', g.title + ' cover art');
@@ -644,7 +655,7 @@
       rail.style.setProperty('--n', g.slides.length);
       g.slides.forEach((s, i) => {
         slidesEl.insertAdjacentHTML('beforeend',
-          `<div class="slide" aria-hidden="true">${art(s.image, 'Add a screenshot', g.title + ' screenshot')}</div>`);
+          `<div class="slide" aria-hidden="true">${art(s.image, 'Add a screenshot', g.title + ' screenshot', i === 0)}</div>`);
         rail.insertAdjacentHTML('beforeend',
           `<li><button class="rail-item" data-i="${i}" aria-label="Show slide ${i + 1}: ${s.label}">
              <span class="rail-num">${String(i + 1).padStart(2, '0')}</span><span class="rail-label">${s.label}</span>
@@ -677,9 +688,10 @@
       hero.addEventListener('focusout', () => rail.classList.remove('is-paused'));
       show(0, true);
 
-      // Gallery (skips the first slide, which is the hero)
+      // Gallery: the screenshots list, or the hero slides after the first if that's empty
       const gallery = document.getElementById('gallery');
-      g.slides.slice(1).forEach((s, i) => {
+      const shots = g.screenshots && g.screenshots.length ? g.screenshots : g.slides.slice(1);
+      shots.forEach((s, i) => {
         gallery.insertAdjacentHTML('beforeend',
           `<button data-src="${s.image}" aria-label="View ${s.label} ${i + 1}">${art(s.image, 'Add a screenshot', g.title + ' screenshot')}</button>`);
       });
