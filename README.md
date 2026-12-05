@@ -6,29 +6,53 @@ Plain HTML site for hollogrammic.com, hosted on GitHub Pages. No build step: edi
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site (styles and script are inside it) |
+| `index.html` | The home page: featured carousel, a card for each game, the studio and contact (styles and script are inside it) |
+| `full-moon-uprising.html` | Full Moon Uprising's own page, at hollogrammic.com/full-moon-uprising |
 | `404.html` | Shown for any address that doesn't exist |
 | `favicon.svg` | Browser tab icon |
 | `CNAME` | Tells GitHub Pages the custom domain is `hollogrammic.com`. Don't delete it |
-| `images/` | Game art (from the Steam store kit): `capsule.jpg`, `logo.png`, hero slides `hero-*.jpg`, screenshots `shot-*.jpg`, and `og.jpg` (1200x630 link preview) |
+| `images/full-moon-uprising/` | That game's art, from the Steam store kit (see below) |
+
+Each game gets its own page file at the top level. GitHub Pages serves `full-moon-uprising.html` at `hollogrammic.com/full-moon-uprising`, without the `.html`.
 
 ## Things to fill in
 
-All the game info is in one place: the `SITE` block near the bottom of `index.html` (search for `EDIT THIS`). Fill in:
+Each page has an `EDIT THIS` block near the bottom (search for `EDIT THIS`). Leave a value as `''` to hide it; empty images show placeholder art.
 
-- `title`, `tagline`, `description`, `genres`, `release`
+### A game's page (`full-moon-uprising.html`)
+
+The `GAME` block holds everything on that page:
+
+- `title`, `status`, `release`, `platform`, `tagline`, `description` (the Steam short description), `genres`
 - `about` (paragraphs for "About the game"; give a block a `heading` to start a sub-section) and `features` (bullet list). Leave either empty to hide it
 - `steamAppId`: the number in your Steam store URL. It powers every "Wishlist on Steam" button
 - `youtubeTrailerId`: the "Watch trailer" buttons only appear once this is set
-- `capsule`: tall cover art (600x900; your Steam library capsule works)
-- `slides`: four 16:9 screenshots (1920x1080). They fill the hero carousel and the gallery
-- `email` and any `socials` (blank ones stay hidden)
+- `banner`: wide art behind the title at the top, with no text (the Steam library hero works)
+- `logo`: transparent logo shown instead of the text title. Leave it `''` to show the title as text
+- `capsule`: tall cover art, 600x900 (the Steam library capsule)
+- `screenshots`: the gallery. Normal in-game 16:9 screenshots (HUD is fine)
 
-Put images in the `images/` folder, then write paths like `images/shot-3.jpg`. Empty image values show placeholder art.
+The page's `<title>` and `description`/`og:` tags at the top of the file are what Google, Discord and iMessage show. Keep them in step with `GAME`.
 
-- `slides` fill the hero carousel. Use 16:9 art with no HUD or logo, because the title and buttons sit on top.
-- `screenshots` fill the gallery under the description. Normal in-game screenshots (HUD is fine).
-- `logo` replaces the text title in the hero. Leave it `''` to show the title as text.
+### The home page (`index.html`)
+
+The `SITE` block has a short entry per game in `games`, plus the studio's `email` and `socials`:
+
+- `slug`: the page's file name without `.html`, so `full-moon-uprising` links to `full-moon-uprising.html`
+- `title`, `status`, `tagline`, `description`, `steamAppId`, `logo`: the same values as on the game's page. **When you change one (say `status` on release day), change it in both files.**
+- `card`: wide art for the game's card, 920x430 (the Steam header capsule)
+- `slides`: the hero carousel. 16:9 art (1920x1080) with no HUD or logo, because the title and buttons sit on top
+
+The first game in `games` is the featured one: the top bar's "Wishlist on Steam" button points to it.
+
+`email` and `socials` also appear in every game page's `SITE` block. Change them in each file.
+
+## Adding a game
+
+1. Copy `full-moon-uprising.html` and name it after the new game, for example `my-new-game.html`. That becomes `hollogrammic.com/my-new-game`, so use lowercase letters and dashes.
+2. Make a folder `images/my-new-game/` for its art.
+3. In the new file, fill in the `GAME` block, and update the `<title>`, `description`, `og:` and `canonical` tags at the top.
+4. In `index.html`, add an entry to `SITE.games` with `slug: 'my-new-game'`. Put it first to make it the featured game.
 
 ## Publish on GitHub Pages
 
@@ -68,4 +92,4 @@ dig www.hollogrammic.com +short
 
 ## Email
 
-The site uses `erik.helmers@hollogrammic.com` (Hover email). To change it, edit `email` in the `SITE` block in `index.html`.
+The site uses `erik.helmers@hollogrammic.com` (Hover email). To change it, edit `email` in the `SITE` block of `index.html` and of each game page.

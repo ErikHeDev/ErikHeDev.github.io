@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Moon Uprising | Hollogrammic Studios</title>
+  <meta name="description" content="Be the last monster standing! Survive escalating waves of angry villagers, fight back, and chase down Karl to heal. Team up with up to 3 friends online in a monster-smashing co-op survival brawl.">
+  <meta name="theme-color" content="#0C0B12">
+  <link rel="canonical" href="https://hollogrammic.com/full-moon-uprising">
+
+  <!-- Link previews (Discord, iMessage, X). og.jpg is 1200x630. -->
+  <meta property="og:title" content="Full Moon Uprising">
+  <meta property="og:description" content="Be the last monster standing. A co-op survival brawl for up to 4 players, coming to Steam. Wishlist now.">
+  <meta property="og:url" content="https://hollogrammic.com/full-moon-uprising">
+  <meta property="og:image" content="https://hollogrammic.com/images/full-moon-uprising/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hollogrammic Studios">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0C0B12;
+      --surface: #15131D;
+      --surface-2: #1D1A28;
+      --surface-3: #282436;
+      --line: rgba(255,255,255,.08);
+      --line-strong: rgba(255,255,255,.2);
+      --text: #F7F5FF;
+      --muted: rgba(237,233,255,.7);
+      --faint: rgba(237,233,255,.5);
+      --accent: #9FE7F5;
+      --ink: #16132B;
+      --foil: linear-gradient(115deg,
+        #9FE7F5 0%, #C6B6FF 18%, #FFC2E2 36%, #FFF1A8 54%, #B8F5C8 72%, #9FE7F5 90%, #C6B6FF 100%);
+      --radius: 24px;
+      --pad: clamp(1rem, 3vw, 2.5rem);
+      --max: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+    [hidden] { display: none !important; }
+
+    .page { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      height: 3rem; padding: 0 1.6rem; border-radius: 999px;
+      font-size: .92rem; font-weight: 700; white-space: nowrap;
+      transition: background-position .5s ease, background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-holo {
+      background: var(--foil); background-size: 220% 100%; background-position: 0 0;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 8px 24px -12px rgba(198,182,255,.7);
+    }
+    .btn-holo:hover { background-position: 100% 0; }
+    .btn-ghost { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); }
+    .btn-ghost:hover { background-color: rgba(255,255,255,.07); }
+    .btn-glass { background-color: rgba(255,255,255,.12); color: #fff; backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+    .btn-glass:hover { background-color: rgba(255,255,255,.2); }
+    .btn-sm { height: 2.4rem; padding: 0 1.15rem; font-size: .85rem; }
+    .btn-block { width: 100%; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12,11,18,.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
+      height: 68px; display: flex; align-items: center; gap: 2.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.02em; font-size: 1.05rem; }
+    .chip {
+      width: 2.1rem; height: 2.1rem; border-radius: 10px;
+      background: var(--foil); background-size: 200% 200%;
+      border: 2px solid #fff;
+      display: grid; place-items: center;
+      color: #1D1B3F; font-weight: 900; font-size: .95rem;
+    }
+    .nav { display: flex; gap: .35rem; }
+    .nav a { color: var(--muted); font-size: .9rem; font-weight: 600; padding: .45rem .85rem; border-radius: 999px; transition: color .15s, background-color .15s; }
+    .nav a:hover { color: #fff; background: rgba(255,255,255,.06); }
+    .nav a.is-current { color: #fff; background: rgba(255,255,255,.08); }
+    .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
+    .menu-btn { display: none; width: 2.5rem; height: 2.5rem; border-radius: 999px; place-items: center; }
+    .menu-btn:hover { background: var(--surface-2); }
+    .menu-btn svg { width: 1.4rem; height: 1.4rem; }
+    .mobile-nav { display: none; }
+
+    /* ---------- Game banner ---------- */
+    .game-hero {
+      position: relative; isolation: isolate;
+      display: flex; align-items: flex-end;
+      min-height: clamp(28rem, 44vw, 40rem);
+    }
+    .game-hero-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--surface); }
+    .game-hero-art img, .game-hero-art .placeholder { width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
+    .game-hero-art::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(0deg, var(--bg) 0%, rgba(12,11,18,.78) 26%, rgba(12,11,18,0) 62%),
+        linear-gradient(90deg, rgba(12,11,18,.72) 0%, rgba(12,11,18,0) 58%);
+    }
+    .game-hero-copy { width: 100%; padding-top: 6rem; padding-bottom: clamp(1.5rem, 4vw, 2.75rem); }
+    .crumbs ol {
+      list-style: none; margin: 0 0 1.1rem; padding: 0;
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      font-size: .85rem; font-weight: 600; color: var(--muted);
+    }
+    .crumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--faint); }
+    .crumbs a:hover { color: #fff; }
+    .crumbs [aria-current] { color: #fff; }
+    .tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .32rem .8rem .32rem .65rem; border-radius: 999px;
+      background: rgba(12,11,18,.55); backdrop-filter: blur(6px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+      font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--foil); background-size: 300% 300%; }
+    .hero-title {
+      margin: .9rem 0 .6rem;
+      font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 800; line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .hero-title.has-logo { margin: .6rem 0 .4rem; line-height: 0; }
+    .hero-title.has-logo img { width: min(28rem, 78vw); height: auto; margin-left: -.4rem; }
+    .hero-pitch { margin: 0 0 1.5rem; max-width: 32rem; color: rgba(247,245,255,.85); font-size: clamp(.98rem, 1.3vw, 1.1rem); }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Placeholder art (shown until real images are added) */
+    .placeholder {
+      display: grid; place-items: center; text-align: center;
+      background:
+        repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 6px, rgba(255,255,255,.06) 6px 7px),
+        linear-gradient(rgba(12,11,18,.62), rgba(12,11,18,.62)),
+        var(--foil);
+      background-size: 100% 100%, 100% 100%, 300% 300%;
+      color: rgba(255,255,255,.5); font-size: .85rem; font-weight: 600;
+    }
+
+    /* ---------- Game details ---------- */
+    .details { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+    .product { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+    .lead { margin: 0 0 1.25rem; max-width: 42rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.5; color: rgba(247,245,255,.9); }
+    .genres { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.75rem; }
+    .genres span {
+      padding: .4rem .9rem; border-radius: 999px; background: var(--surface-2);
+      box-shadow: inset 0 0 0 1px var(--line); font-size: .85rem; font-weight: 500; color: rgba(247,245,255,.88);
+    }
+    .sub { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .gallery button {
+      aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--surface);
+      box-shadow: 0 0 0 1px var(--line); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line-strong), 0 18px 40px -20px rgba(0,0,0,.8); }
+    .gallery button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+    .gallery img, .gallery .placeholder { width: 100%; height: 100%; object-fit: cover; }
+
+    .about { margin-top: 2.75rem; max-width: 44rem; }
+    .about h3 { margin: 1.75rem 0 .5rem; font-size: 1.05rem; font-weight: 700; }
+    .about p { margin: 0 0 1rem; color: var(--muted); }
+    .features { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+    .features li {
+      position: relative; padding: .85rem 1rem .85rem 2.5rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .features li::before {
+      content: ""; position: absolute; left: 1rem; top: 1.35rem; width: .55rem; height: .55rem; border-radius: 50%;
+      background: var(--foil); background-size: 300% 300%;
+    }
+
+    .buybox {
+      position: sticky; top: 92px; display: grid; gap: .75rem;
+      padding: 1rem 1rem 1.25rem; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); overflow: hidden;
+    }
+    .buybox::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--foil); }
+    .capsule { aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: var(--surface-2); margin-bottom: .25rem; }
+    .capsule img, .capsule .placeholder { width: 100%; height: 100%; object-fit: cover; }
+    .buybox .tag { justify-self: start; background: var(--surface-2); }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .35rem 0 0; }
+    .facts div { background: var(--surface-2); border-radius: 12px; padding: .7rem .85rem; }
+    .facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+    .facts dd { margin: .15rem 0 0; font-size: .9rem; font-weight: 600; }
+
+    /* Contact */
+    .section { padding-top: clamp(4rem, 8vw, 6.5rem); }
+    .contact {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .contact h2 { margin: 0 0 .35rem; font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -.03em; }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact .row { display: flex; flex-wrap: wrap; gap: .75rem; min-width: 0; }
+    .contact .row .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ---------- Footer ---------- */
+    .footer { position: relative; margin-top: clamp(4rem, 8vw, 6rem); background: var(--surface); }
+    .footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--foil); opacity: .55; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; padding: 3rem var(--pad) 2.5rem; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem; }
+    .footer-cols { display: flex; flex-wrap: wrap; gap: clamp(2rem, 6vw, 5rem); }
+    .footer h3 { margin: 0 0 .9rem; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .9rem; }
+    .footer ul a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: .78rem;
+    }
+    .footer-bottom p { margin: 0; max-width: 46rem; }
+    .to-top { display: inline-flex; align-items: center; gap: .4rem; color: #fff; font-size: .85rem; font-weight: 600; }
+    .to-top svg { width: 1rem; height: 1rem; }
+
+    /* ---------- Trailer / image viewer ---------- */
+    .viewer { border: 0; padding: 0; background: transparent; width: min(1100px, 92vw); max-height: 92vh; }
+    .viewer::backdrop { background: rgba(6,5,10,.88); }
+    .viewer-body { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+    .viewer-body iframe, .viewer-body img { width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .viewer-close { display: block; margin: 0 0 .75rem auto; color: #fff; font-weight: 600; font-size: .9rem; padding: .4rem .2rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .nav, .topbar .actions .btn { display: none; }
+      .menu-btn { display: grid; }
+      .mobile-nav.is-open {
+        display: grid; gap: .25rem; padding: .5rem var(--pad) 1rem;
+        border-top: 1px solid var(--line);
+      }
+      .mobile-nav a { padding: .75rem 0; font-weight: 600; }
+      .mobile-nav .btn { margin-top: .5rem; padding: 0 1.6rem; }
+      .product { grid-template-columns: 1fr; }
+      .buybox { position: relative; top: auto; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+      .buybox .capsule { grid-row: span 5; }
+    }
+    @media (max-width: 640px) {
+      .game-hero { min-height: 32rem; }
+      .game-hero-art img { object-position: 42% 50%; }
+      .buybox { grid-template-columns: 1fr; }
+      .buybox .capsule { grid-row: auto; max-width: 14rem; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .gallery button, .nav a { transition: none; }
+      .gallery button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Hollogrammic Studios home">
+        <span class="chip" aria-hidden="true">H</span>
+        <span>Hollogrammic</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#games" class="is-current">Games</a>
+        <a href="/#studio">Studio</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <a class="btn btn-holo btn-sm" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <a href="/#games">Games</a>
+      <a href="/#studio">Studio</a>
+      <a href="/#contact">Contact</a>
+      <a class="btn btn-holo" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Banner ===== -->
+    <div class="game-hero">
+      <div class="game-hero-art" id="banner"></div>
+      <div class="page game-hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/#games">Games</a></li>
+            <li aria-current="page" data-bind="title"></li>
+          </ol>
+        </nav>
+        <span class="tag" data-bind="status"></span>
+        <h1 class="hero-title" data-bind="title"></h1>
+        <p class="hero-pitch" data-bind="tagline"></p>
+        <div class="hero-buttons">
+          <a class="btn btn-holo" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+          <button class="btn btn-glass" data-trailer hidden>Watch trailer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Details ===== -->
+    <section class="details page" aria-label="Game details">
+      <div class="product">
+        <div class="product-main">
+          <p class="lead" data-bind="description"></p>
+          <div class="genres" id="genres"></div>
+          <div id="shots">
+            <h2 class="sub">Screenshots</h2>
+            <div class="gallery" id="gallery"></div>
+          </div>
+          <div class="about" id="about"></div>
+          <div class="about" id="features-wrap" hidden>
+            <h2 class="sub">Features</h2>
+            <ul class="features" id="features"></ul>
+          </div>
+        </div>
+
+        <aside class="buybox" aria-label="Release details">
+          <div class="capsule" id="capsule"></div>
+          <span class="tag" data-bind="status"></span>
+          <a class="btn btn-holo btn-block" data-steam target="_blank" rel="noopener">Wishlist on Steam</a>
+          <button class="btn btn-ghost btn-block" data-trailer hidden>Watch trailer</button>
+          <dl class="facts">
+            <div><dt>Developer</dt><dd>Hollogrammic Studios</dd></div>
+            <div><dt>Publisher</dt><dd>Hollogrammic Studios</dd></div>
+            <div data-bind-box><dt>Release</dt><dd data-bind="release"></dd></div>
+            <div data-bind-box><dt>Platform</dt><dd data-bind="platform"></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section page" id="contact">
+      <div class="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Press, creators and players: we read everything.</p>
+        </div>
+        <div class="row" id="contact-links">
+          <a class="btn btn-holo" id="email-btn">Email us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <span class="chip" aria-hidden="true">H</span>
+          <span>Hollogrammic Studios</span>
+        </a>
+        <div class="footer-cols">
+          <div>
+            <h3>Games</h3>
+            <ul>
+              <li><a href="/#games">All games</a></li>
+              <li><a data-steam target="_blank" rel="noopener">Wishlist on Steam</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Studio</h3>
+            <ul>
+              <li><a href="/#studio">About us</a></li>
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div id="follow-col" hidden>
+            <h3>Follow</h3>
+            <ul id="follow-list"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Hollogrammic Studios. All rights reserved. Steam is a trademark of Valve Corporation. Unreal Engine is a trademark of Epic Games, Inc.</p>
+        <a class="to-top" href="#top">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Media viewer">
+    <button class="viewer-close" id="viewer-close">Close</button>
+    <div class="viewer-body" id="viewer-body"></div>
+  </dialog>
+
+  <script>
+    /* =====================================================================
+       EDIT THIS: everything on this game's page lives here.
+       This page's address is hollogrammic.com/full-moon-uprising (the file name
+       without .html). Its images live in images/full-moon-uprising/.
+       Leave a value as '' and the page hides it or shows a placeholder.
+       The title and description in the <head> at the top of this file are what
+       link previews and search results show: keep them in step with these.
+       ===================================================================== */
+    const GAME = {
+      title: 'Full Moon Uprising',
+      status: 'Coming soon',
+      release: 'Coming soon',            // e.g. 'Spring 2027' or 'March 12, 2027'
+      platform: 'Windows',
+      tagline: 'Be the last monster standing.',
+      // Short description (same as the Steam store's short description)
+      description: 'Be the last monster standing! Survive escalating waves of angry villagers, fight back, and chase down Karl to heal. Team up with up to 3 friends online in a monster-smashing co-op survival brawl.',
+      genres: ['Co-op', 'Survival', 'Brawler', 'Online multiplayer'],
+      // "About the game": paragraphs from the Steam long description. A block with a heading starts a new sub-section.
+      about: [
+        { text: "The village has had enough, and it's coming for you. Wave after wave of angry villagers pour in with torches, pitchforks, and very bad moods. Hold your ground, fight back, and see how long you can survive." },
+        { text: "Every wave is bigger than the last, so you'll need to keep moving, keep fighting, and keep an eye on your health. When you're hurt, you'll have to chase down Karl to heal. Don't let him get away." },
+        { heading: 'Survive together', text: 'Play online with up to three friends. Four monsters against villagers is much more chaotic than one, and much more fun to watch.' },
+      ],
+      features: [
+        'Survive endless waves of angry villagers',
+        'Fight back against the mob with Teleportation, Heavy Attacks, Dashes, and more',
+        'Chase down Karl to heal and stay in the fight',
+        'Online multiplayer for up to 4 players total',
+        'Difficulty scales with the number of friends that tag along',
+      ],
+      steamAppId: '5816910',             // the number in your Steam store URL
+      youtubeTrailerId: '',              // the part after v= in the YouTube link
+      banner: 'images/full-moon-uprising/banner.jpg',    // wide art behind the title, no text (the Steam library hero works), about 1920x620
+      logo: 'images/full-moon-uprising/logo.png',        // transparent game logo shown instead of the text title ('' to use text)
+      capsule: 'images/full-moon-uprising/capsule.jpg',  // tall cover art, 600x900 (the Steam library capsule)
+      // Full 16:9 screenshots (HUD is fine). Click opens them full size.
+      screenshots: [
+        { image: 'images/full-moon-uprising/shot-1.jpg', label: 'Screenshot' },
+        { image: 'images/full-moon-uprising/shot-2.jpg', label: 'Screenshot' },
+      ],
+    };
+
+    // Studio details. These are the same on every page: when you change them, change them in index.html too.
+    const SITE = {
+      email: 'erik.helmers@hollogrammic.com',
+      // Leave any of these blank to hide them.
+      socials: {
+        YouTube: '',
+        Discord: '',
+        X: '',
+        TikTok: '',
+        Instagram: '',
+      },
+    };
+    /* ===================================================================== */
+
+    (function () {
+      const g = GAME;
+      const steamUrl = g.steamAppId ? `https://store.steampowered.com/app/${g.steamAppId}/` : 'https://store.steampowered.com/';
+
+      // Text (an empty value hides the element, or its whole fact tile)
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const v = g[el.dataset.bind];
+        if (v) el.textContent = v;
+        else (el.closest('[data-bind-box]') || el).hidden = true;
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+      if (g.logo) {
+        const h1 = document.querySelector('.hero-title');
+        h1.classList.add('has-logo');
+        h1.innerHTML = `<img src="${g.logo}" alt="${g.title}">`;
+      }
+
+      // Links
+      document.querySelectorAll('[data-steam]').forEach(a => a.href = steamUrl);
+      const email = document.getElementById('email-btn');
+      email.href = 'mailto:' + SITE.email;
+      email.textContent = SITE.email;
+
+      const follow = Object.entries(SITE.socials).filter(([, url]) => url);
+      if (follow.length) {
+        document.getElementById('follow-col').hidden = false;
+        const list = document.getElementById('follow-list');
+        const contactRow = document.getElementById('contact-links');
+        follow.forEach(([name, url]) => {
+          list.insertAdjacentHTML('beforeend', `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`);
+          if (name === 'Discord') contactRow.insertAdjacentHTML('beforeend', `<a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener">Join our Discord</a>`);
+        });
+      }
+
+      // Images, with placeholders until real ones are added
+      const art = (src, label, alt, eager) => src
+        ? `<img src="${src}" alt="${alt || ''}"${eager ? '' : ' loading="lazy"'}>`
+        : `<div class="placeholder">${label}</div>`;
+
+      document.getElementById('banner').innerHTML = art(g.banner, 'Add banner art', '', true);
+      document.getElementById('capsule').innerHTML = art(g.capsule, 'Cover art', g.title + ' cover art');
+      document.getElementById('genres').innerHTML = g.genres.map(x => `<span>${x}</span>`).join('');
+
+      // Screenshots (the whole block hides when the list is empty)
+      const gallery = document.getElementById('gallery');
+      const shots = g.screenshots || [];
+      if (!shots.length) document.getElementById('shots').hidden = true;
+      shots.forEach((s, i) => {
+        gallery.insertAdjacentHTML('beforeend',
+          `<button data-src="${s.image}" aria-label="View ${s.label} ${i + 1}">${art(s.image, 'Add a screenshot', g.title + ' screenshot')}</button>`);
+      });
+
+      // About the game + features (hidden when empty)
+      const about = document.getElementById('about');
+      if (g.about && g.about.length) {
+        about.innerHTML = '<h2 class="sub">About the game</h2>' + g.about.map(b =>
+          (b.heading ? `<h3>${b.heading}</h3>` : '') + `<p>${b.text}</p>`).join('');
+      } else about.hidden = true;
+      if (g.features && g.features.length) {
+        document.getElementById('features-wrap').hidden = false;
+        document.getElementById('features').innerHTML = g.features.map(f => `<li>${f}</li>`).join('');
+      }
+
+      // Viewer for trailer and screenshots
+      const viewer = document.getElementById('viewer');
+      const body = document.getElementById('viewer-body');
+      const open = html => { body.innerHTML = html; viewer.showModal(); };
+      viewer.addEventListener('close', () => body.innerHTML = '');
+      document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+      if (g.youtubeTrailerId) {
+        document.querySelectorAll('[data-trailer]').forEach(b => {
+          b.hidden = false;
+          b.addEventListener('click', () => open(
+            `<iframe src="https://www.youtube-nocookie.com/embed/${g.youtubeTrailerId}?autoplay=1" title="${g.title} trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`));
+        });
+      }
+      gallery.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.src) open(`<img src="${b.dataset.src}" alt="${g.title} screenshot">`);
+      }));
+
+      // Mobile menu
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      });
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mobileNav.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', false);
+        menuBtn.setAttribute('aria-label', 'Open menu');
+      }));
+    })();
+  </script>
+</body>
+</html>
