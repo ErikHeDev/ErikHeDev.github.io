@@ -20,11 +20,16 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    @font-face {
+      font-family: 'Helmers';
+      src: url('assets/fonts/Helmers-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #0C0B12;
       --surface: #15131D;
@@ -50,7 +55,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: 'Helmers', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-size: 1rem;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
