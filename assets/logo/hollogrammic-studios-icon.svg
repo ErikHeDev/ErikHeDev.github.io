@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 19 300 300" role="img" aria-label="Hollogrammic Studios">
+  <defs>
+    <!-- Same mark as hollogrammic-studios.svg, without the wordmark -->
+    <path id="h" d="M96 80H118V150H182V80H204V240H182V170H118V240H96Z"/>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#FFFFFF" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="19" width="300" height="300" fill="#070811"/>
+
+  <ellipse cx="150" cy="256" rx="84" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+
+  <g filter="url(#glow)" style="mix-blend-mode:screen">
+    <use xlink:href="#h" href="#h" fill="#FF2A6D" x="-10"/>
+    <use xlink:href="#h" href="#h" fill="#05FFA1" x="0"/>
+    <use xlink:href="#h" href="#h" fill="#01C5FF" x="10"/>
+  </g>
+
+  <rect x="86" y="80" width="128" height="160" fill="url(#scan)"/>
+</svg>

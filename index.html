@@ -117,10 +117,7 @@
     .brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.02em; font-size: 1.05rem; }
     .chip {
       width: 2.1rem; height: 2.1rem; border-radius: 10px;
-      background: var(--foil); background-size: 200% 200%;
-      border: 2px solid #fff;
-      display: grid; place-items: center;
-      color: #1D1B3F; font-weight: 900; font-size: .95rem;
+      background: #070811 url("assets/logo/hollogrammic-studios-icon.svg") center / cover no-repeat;
     }
     .nav { display: flex; gap: .35rem; }
     .nav a { color: var(--muted); font-size: .9rem; font-weight: 600; padding: .45rem .85rem; border-radius: 999px; transition: color .15s, background-color .15s; }
@@ -271,25 +268,19 @@
     .sticker-wrap { display: grid; place-items: center; perspective: 1000px; }
     .sticker {
       --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
-      position: relative; padding: 1.6rem 2rem 1.3rem;
+      position: relative; overflow: hidden;
       border: 10px solid #fff; border-radius: 28px;
-      background:
-        repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 5px, rgba(255,255,255,.22) 5px 6px),
-        var(--foil);
-      background-size: 100% 100%, 320% 320%;
-      background-position: 0 0, var(--mx) var(--my);
+      background: #070811;
       box-shadow: 0 30px 60px -25px rgba(0,0,0,.8);
       transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-4deg);
       transition: transform .25s ease-out;
-      color: #1D1B3F; text-align: center;
     }
+    .sticker img { display: block; width: clamp(260px, 36vw, 480px); max-width: 80vw; height: auto; }
     .sticker::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
       background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.75), rgba(255,255,255,0) 45%);
       mix-blend-mode: soft-light;
     }
-    .sticker b { display: block; font-size: clamp(1.8rem, 4.2vw, 3.4rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
-    .sticker small { display: block; margin-top: .35rem; font-size: clamp(.85rem, 1.6vw, 1.2rem); font-weight: 800; letter-spacing: .02em; opacity: .8; }
 
     /* Contact */
     .contact {
@@ -353,7 +344,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="Hollogrammic Studios home">
-        <span class="chip" aria-hidden="true">H</span>
+        <span class="chip" aria-hidden="true"></span>
         <span>Hollogrammic</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -425,9 +416,8 @@
           </div>
         </div>
         <div class="sticker-wrap" id="sticker-wrap">
-          <div class="sticker" id="sticker" aria-hidden="true">
-            <b>Hollogrammic</b>
-            <small>Studios</small>
+          <div class="sticker" id="sticker">
+            <img src="assets/logo/hollogrammic-studios.svg" alt="Hollogrammic Studios" width="960" height="320">
           </div>
         </div>
       </div>
@@ -456,7 +446,7 @@
     <div class="footer-inner">
       <div class="footer-top">
         <a class="brand" href="#top">
-          <span class="chip" aria-hidden="true">H</span>
+          <span class="chip" aria-hidden="true"></span>
           <span>Hollogrammic Studios</span>
         </a>
         <div class="footer-cols">
